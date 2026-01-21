@@ -59,6 +59,7 @@ function getRuleTypeFromString(editor: string): RuleType | null {
     zed: RuleType.ZED,
     unified: RuleType.UNIFIED,
     vscode: RuleType.VSCODE,
+    kilo: RuleType.KILO,
   };
 
   return editorMap[editor.toLowerCase()] || null;

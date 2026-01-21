@@ -487,6 +487,7 @@ function validateAndGetRuleType(format: string, type: "source" | "target"): Rule
     zed: RuleType.ZED,
     unified: RuleType.UNIFIED,
     vscode: RuleType.VSCODE,
+    kilo: RuleType.KILO,
   };
 
   const ruleType = formatMap[normalizedFormat];
@@ -510,6 +511,7 @@ function isMultiFileProvider(ruleType: RuleType): boolean {
     case RuleType.CLINERULES:
     case RuleType.ROO:
     case RuleType.VSCODE:
+    case RuleType.KILO:
       return true;
     default:
       return false;

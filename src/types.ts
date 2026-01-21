@@ -29,6 +29,7 @@ export const RuleType = {
   ZED: "zed",
   UNIFIED: "unified",
   VSCODE: "vscode",
+  KILO: 'kilo',
   CUSTOM: "custom",
 } as const;
 

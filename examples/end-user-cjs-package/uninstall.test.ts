@@ -87,6 +87,15 @@ export function registerUninstallTests() {
     await $`npm run vibe-rules uninstall ${fullName} vscode`;
     expect(await pathExists(`.github/instructions/${fullName}.instructions.md`)).toBe(false);
     await $`rm -rf .github`.quiet();
+    
+    // Kilo (multi-file .md)
+    await $`rm -rf .kilocode`.quiet();
+    await $`npm install`;
+    await $`npm run vibe-rules install kilo`;
+    expect(await pathExists(`.kilocode/rules/${fullName}.md`)).toBe(true);
+    await $`npm run vibe-rules uninstall ${fullName} kilo`;
+    expect(await pathExists(`.kilocode/rules/${fullName}.md`)).toBe(false);
+    await $`rm -rf .kilocode`.quiet();
 
     // Clinerules (multi-file .md)
     await $`rm -rf .clinerules`.quiet();

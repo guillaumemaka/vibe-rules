@@ -12,6 +12,7 @@ export const CLAUDE_HOME_DIR = path.join(os.homedir(), ".claude");
 export const GEMINI_HOME_DIR = path.join(os.homedir(), ".gemini");
 export const CODEX_HOME_DIR = path.join(os.homedir(), ".codex");
 export const ZED_RULES_FILE = ".rules"; // Added for Zed
+export const KILO_HOME_DIR = path.join(os.homedir(), ".kilocode");
 
 /**
  * Get the common rules directory path
@@ -91,6 +92,11 @@ export function getRulePath(
         "instructions",
         slugifyRuleName(ruleName) + ".instructions.md"
       );
+    case RuleType.KILO:
+      // Cursor rules are typically project-local in .cursor/rules/
+      const kiloDir = path.join(projectRoot, ".kilocode", "rules");
+      // Use slugified name for the file
+      return path.join(kiloDir, `${slugifyRuleName(ruleName)}.md`);
     case RuleType.CUSTOM:
     default:
       // Fallback for custom or unknown - store internally for now
@@ -145,6 +151,9 @@ export function getDefaultTargetPath(
     case RuleType.VSCODE:
       // Default target is the .github/instructions directory
       return path.join(process.cwd(), ".github", "instructions");
+    case RuleType.KILO:
+      // Default target is the .github/instructions directory
+      return path.join(process.cwd(), ".kilocode", "rules");
     default:
       console.warn(
         `Default target path not defined for rule type: ${ruleType}, defaulting to CWD.`
